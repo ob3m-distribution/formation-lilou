@@ -1,0 +1,344 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Module 02 — Confidentialité &amp; bon usage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --bg:#eaf4f6; --surface:#ffffff; --surface-2:#dcedf1;
+    --ink:#0f2733; --ink-soft:#4c6b76; --ink-faint:#7d9aa4; --line:#c6dfe4;
+    --heading:#0d3b66; --accent:#ff6f59; --accent-strong:#d94f3c; --accent-soft:#ffe3db;
+    --good:#1f9d7c; --alert:#c1442a; --alert-soft:#f8ddd3;
+    --code-bg:#072a45; --code-ink:#d8eef5;
+    --cat-blue:#2f7fd1; --cat-orange:#ff6f59; --cat-aqua:#14b8a6; --cat-yellow:#f2b134; --cat-violet:#6a4fd1;
+    --cat-blue-soft:#dcecfb; --cat-orange-soft:#ffe3db; --cat-aqua-soft:#d7f5f0; --cat-yellow-soft:#fcecd2; --cat-violet-soft:#e7e1fa;
+    --shadow: 0 1px 2px rgba(13,42,56,0.06), 0 10px 26px -14px rgba(13,42,56,0.24);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#071826; --surface:#0e2438; --surface-2:#123049;
+      --ink:#e6f4f7; --ink-soft:#9db9c4; --ink-faint:#6d8b97; --line:#1f4257;
+      --heading:#8fc7ee; --accent:#ff8a72; --accent-strong:#ffab98; --accent-soft:rgba(255,138,114,0.16);
+      --good:#5fd4b0; --alert:#e2795f; --alert-soft:rgba(226,121,95,0.16);
+      --code-bg:#04121f; --code-ink:#cdeaf4;
+      --cat-blue:#4f9eea; --cat-orange:#ff8a72; --cat-aqua:#2dd4c0; --cat-yellow:#f2c14e; --cat-violet:#9583e0;
+      --cat-blue-soft:rgba(79,158,234,0.14); --cat-orange-soft:rgba(255,138,114,0.16); --cat-aqua-soft:rgba(45,212,192,0.16); --cat-yellow-soft:rgba(242,193,78,0.16); --cat-violet-soft:rgba(149,131,224,0.16);
+      --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 14px 30px -16px rgba(0,0,0,0.65);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#071826; --surface:#0e2438; --surface-2:#123049;
+    --ink:#e6f4f7; --ink-soft:#9db9c4; --ink-faint:#6d8b97; --line:#1f4257;
+    --heading:#8fc7ee; --accent:#ff8a72; --accent-strong:#ffab98; --accent-soft:rgba(255,138,114,0.16);
+    --good:#5fd4b0; --alert:#e2795f; --alert-soft:rgba(226,121,95,0.16);
+    --code-bg:#04121f; --code-ink:#cdeaf4;
+    --cat-blue:#4f9eea; --cat-orange:#ff8a72; --cat-aqua:#2dd4c0; --cat-yellow:#f2c14e; --cat-violet:#9583e0;
+    --cat-blue-soft:rgba(79,158,234,0.14); --cat-orange-soft:rgba(255,138,114,0.16); --cat-aqua-soft:rgba(45,212,192,0.16); --cat-yellow-soft:rgba(242,193,78,0.16); --cat-violet-soft:rgba(149,131,224,0.16);
+    --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 14px 30px -16px rgba(0,0,0,0.65);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:"Public Sans","Segoe UI",system-ui,sans-serif; font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:"Source Serif 4","Georgia",serif; color:var(--heading); font-weight:600; text-wrap:balance; margin:0;}
+  p{margin:0;}
+  a{color:inherit;}
+  :focus-visible{outline:2px solid var(--cat-blue); outline-offset:2px; border-radius:4px;}
+  strong{color:var(--heading); font-weight:600;}
+  em{color:var(--ink-soft);}
+  .kicker{font-family:"IBM Plex Mono",monospace; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent-strong); font-weight:500;}
+
+  .top-nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter:blur(10px) saturate(1.1); border-bottom:1px solid var(--line); padding:12px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;}
+  .back-link{display:inline-flex; align-items:center; gap:6px; font-family:"IBM Plex Mono",monospace; font-size:0.74rem; text-decoration:none; color:var(--ink-soft); padding:6px 12px; border-radius:99px; border:1px solid var(--line); background:var(--surface);}
+  .back-link:hover{border-color:var(--accent); color:var(--accent-strong);}
+  .top-nav__tag{font-family:"IBM Plex Mono",monospace; font-size:0.72rem; color:var(--ink-faint);}
+  .wave-strip{width:100%; overflow:hidden; line-height:0;}
+
+  .stage{max-width:880px; margin:0 auto; padding:36px 24px 90px; display:flex; flex-direction:column; gap:56px;}
+  @media (max-width:640px){ .stage{padding:24px 16px 72px; gap:44px;} }
+
+  .hero{display:flex; flex-direction:column; gap:14px;}
+  .hero h1{font-size:clamp(1.9rem, 5vw, 2.6rem); line-height:1.14; max-width:680px;}
+  .hero__lede{color:var(--ink-soft); font-size:1.04rem; max-width:620px;}
+
+  .section{display:flex; flex-direction:column; gap:16px;}
+  .section-head{display:flex; flex-direction:column; gap:6px; max-width:640px;}
+  .section-head h2{font-size:1.35rem;}
+  .section-head__lede{color:var(--ink-soft); font-size:0.94rem;}
+
+  /* glossary */
+  .glossary-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:10px;}
+  @media (max-width:760px){ .glossary-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:460px){ .glossary-grid{grid-template-columns:1fr;} }
+  .glossary-card{background:var(--surface-2); border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:5px;}
+  .glossary-card__term{font-family:"IBM Plex Mono",monospace; font-size:0.76rem; font-weight:600; color:var(--heading);}
+  .glossary-card__def{font-size:0.78rem; color:var(--ink-soft); line-height:1.4;}
+
+  /* do / dont */
+  .dodont-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media (max-width:640px){ .dodont-grid{grid-template-columns:1fr;} }
+  .dodont-card{border-radius:14px; padding:18px 20px; display:flex; flex-direction:column; gap:10px; border:1px solid var(--line); box-shadow:var(--shadow);}
+  .dodont-card--good{background:color-mix(in srgb, var(--good) 7%, var(--surface)); border-color:color-mix(in srgb, var(--good) 35%, var(--line));}
+  .dodont-card--bad{background:color-mix(in srgb, var(--alert) 7%, var(--surface)); border-color:color-mix(in srgb, var(--alert) 35%, var(--line));}
+  .dodont-card__title{display:flex; align-items:center; gap:8px; font-weight:600; color:var(--heading); font-size:1.02rem; font-family:"Source Serif 4",serif;}
+  .dodont-card__title svg{width:20px; height:20px; flex:none;}
+  .dodont-card--good .dodont-card__title svg{color:var(--good);}
+  .dodont-card--bad .dodont-card__title svg{color:var(--alert);}
+  .dodont-list{margin:0; padding-left:1.15em; display:flex; flex-direction:column; gap:8px; font-size:0.89rem; color:var(--ink-soft);}
+  .dodont-card--good .dodont-list li::marker{color:var(--good);}
+  .dodont-card--bad .dodont-list li::marker{color:var(--alert);}
+
+  /* prompt / anonymisation blocks */
+  .prompt-block{border-radius:10px; overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow);}
+  .prompt-block__head{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:9px 14px; background:var(--surface-2); border-bottom:1px solid var(--line); font-family:"IBM Plex Mono",monospace; font-size:0.7rem; letter-spacing:0.04em; text-transform:uppercase; color:var(--ink-faint);}
+  .prompt-block__head--bad{color:var(--alert);}
+  .prompt-block__head--good{color:var(--good);}
+  .copy-btn{font-family:"IBM Plex Mono",monospace; font-size:0.72rem; background:var(--surface); color:var(--ink-soft); border:1px solid var(--line); border-radius:6px; padding:4px 10px; cursor:pointer; text-transform:none;}
+  .copy-btn:hover{border-color:var(--accent); color:var(--accent-strong);}
+  .copy-btn--done{background:var(--good); border-color:var(--good); color:white;}
+  .prompt-block__body{margin:0; padding:15px; background:var(--code-bg); color:var(--code-ink); font-family:"IBM Plex Mono",monospace; font-size:0.85rem; line-height:1.58; white-space:pre-wrap; word-break:break-word; overflow-x:auto;}
+
+  /* practice box */
+  .practice{background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-radius:14px; padding:22px; display:flex; flex-direction:column; gap:10px;}
+  .practice__kicker{font-family:"IBM Plex Mono",monospace; font-size:0.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-strong); font-weight:600;}
+  .practice h3{font-size:1.15rem;}
+  .practice__hint{font-size:0.85rem; color:var(--ink-soft);}
+
+  /* reflex list */
+  .reflex-list{display:flex; flex-direction:column; gap:10px;}
+  .reflex-item{display:flex; gap:12px; padding:14px 16px; border-radius:11px; background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow); font-size:0.9rem; color:var(--ink-soft);}
+  .reflex-item__num{flex:none; width:24px; height:24px; border-radius:50%; background:var(--accent-soft); color:var(--accent-strong); font-family:"IBM Plex Mono",monospace; font-size:0.74rem; font-weight:700; display:flex; align-items:center; justify-content:center;}
+
+  /* quiz */
+  .quiz-list{display:flex; flex-direction:column; gap:10px;}
+  .quiz-item{border:1px dashed var(--line); border-radius:10px; padding:0 15px; background:var(--surface);}
+  .quiz-item summary{list-style:none; cursor:pointer; padding:13px 0; font-size:0.94rem; font-weight:500; color:var(--ink); display:flex; align-items:center; gap:10px;}
+  .quiz-item summary::-webkit-details-marker{display:none;}
+  .quiz-item summary::before{content:"?"; flex:none; width:22px; height:22px; border-radius:50%; background:var(--accent-soft); color:var(--accent-strong); font-family:"IBM Plex Mono",monospace; font-size:0.78rem; display:flex; align-items:center; justify-content:center;}
+  .quiz-item[open] summary::before{content:"✓"; background:var(--good); color:#fff;}
+  .quiz-item__answer{padding:0 0 15px 32px; font-size:0.88rem; color:var(--ink-soft);}
+
+  .stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:10px;}
+  @media (max-width:560px){ .stat-row{grid-template-columns:1fr;} }
+  .stat-tile{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:4px; box-shadow:var(--shadow);}
+  .stat-tile__num{font-family:"Source Serif 4",serif; font-size:1.7rem; color:var(--heading); font-weight:700; font-variant-numeric:tabular-nums;}
+  .stat-tile__label{font-size:0.82rem; color:var(--ink-soft);}
+
+  .callout{display:flex; gap:12px; padding:15px 17px; border-radius:11px; background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow); font-size:0.92rem; color:var(--ink-soft);}
+  .callout__icon{flex:none; width:27px; height:27px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-family:"IBM Plex Mono",monospace; font-size:0.8rem; font-weight:700; color:var(--accent);}
+  .callout--alert{border-color:color-mix(in srgb, var(--alert) 35%, var(--line));}
+  .callout--alert .callout__icon{background:var(--alert-soft); color:var(--alert);}
+
+  .page-footer{border-top:1px solid var(--line); padding-top:18px; color:var(--ink-faint); font-size:0.84rem; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+  .page-footer a{color:var(--accent-strong); text-decoration:none; font-family:"IBM Plex Mono",monospace; font-size:0.78rem;}
+
+  /* video */
+  .video-wrap{position:relative; width:100%; aspect-ratio:16/9; border-radius:14px; overflow:hidden; box-shadow:var(--shadow); border:1px solid var(--line); background:var(--code-bg);}
+  .video-wrap iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
+  .video-caption{font-size:0.8rem; color:var(--ink-faint); display:flex; align-items:center; gap:6px;}
+  .video-caption svg{width:14px; height:14px; flex:none;}
+</style>
+
+<header class="top-nav">
+  <a class="back-link" href="index.html">&larr; Retour au programme</a>
+  <div style="display:flex; align-items:center; gap:9px;">
+    <span class="top-nav__tag">Module 02 · ≈15 min</span>
+    <svg class="mascot" viewBox="0 0 48 48" width="26" height="26" aria-hidden="true">
+      <ellipse cx="24" cy="27" rx="15" ry="14" fill="var(--cat-blue)"/>
+      <ellipse cx="24" cy="31" rx="9" ry="7" fill="var(--cat-aqua)"/>
+      <ellipse cx="13" cy="14" rx="5" ry="7" fill="var(--cat-blue)" transform="rotate(-25 13 14)"/>
+      <ellipse cx="35" cy="14" rx="5" ry="7" fill="var(--cat-blue)" transform="rotate(25 35 14)"/>
+      <circle cx="18" cy="24" r="4.2" fill="#fff"/>
+      <circle cx="30" cy="24" r="4.2" fill="#fff"/>
+      <circle cx="18.8" cy="24.8" r="2" fill="var(--ink)"/>
+      <circle cx="30.8" cy="24.8" r="2" fill="var(--ink)"/>
+      <path d="M24 8 L24 3" stroke="var(--cat-blue)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="24" cy="3" r="2" fill="var(--accent)"/>
+    </svg>
+  </div>
+</header>
+
+<div class="wave-strip" aria-hidden="true">
+  <svg viewBox="0 0 400 16" preserveAspectRatio="none" width="100%" height="16">
+    <path d="M0 8 Q 25 0 50 8 T 100 8 T 150 8 T 200 8 T 250 8 T 300 8 T 350 8 T 400 8" fill="none" stroke="var(--cat-aqua)" stroke-width="3"/>
+    <path d="M0 12 Q 25 4 50 12 T 100 12 T 150 12 T 200 12 T 250 12 T 300 12 T 350 12 T 400 12" fill="none" stroke="var(--accent)" stroke-width="2" opacity="0.6"/>
+  </svg>
+</div>
+
+<main class="stage">
+
+  <section class="hero">
+    <span class="kicker"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" style="vertical-align:-2px; margin-right:4px;"><g fill="var(--accent)"><ellipse cx="12" cy="5.5" rx="3" ry="6"/><ellipse cx="12" cy="5.5" rx="3" ry="6" transform="rotate(72 12 12)"/><ellipse cx="12" cy="5.5" rx="3" ry="6" transform="rotate(144 12 12)"/><ellipse cx="12" cy="5.5" rx="3" ry="6" transform="rotate(216 12 12)"/><ellipse cx="12" cy="5.5" rx="3" ry="6" transform="rotate(288 12 12)"/></g><circle cx="12" cy="12" r="3" fill="var(--cat-yellow)"/></svg>Module 02 — Confidentialité &amp; bon usage</span>
+    <h1>Claude est un formidable outil — à condition de respecter quelques règles simples.</h1>
+    <p class="hero__lede">Avant d'aller plus loin : les données que tu ne dois jamais coller dans un outil d'IA non validé, ce que ça veut dire concrètement pour une entreprise e-commerce comme AOB Diffusion, et le réflexe à avoir au moindre doute.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="kicker">Le principe non négociable</span>
+      <h2>La règle d'or</h2>
+    </div>
+    <div class="callout callout--alert">
+      <div class="callout__icon">!</div>
+      <div>Jamais de données personnelles de clients (nom, email, adresse, téléphone, historique d'achat, moyens de paiement) dans un outil d'IA non validé par l'entreprise. Un doute ? Tu demandes <strong>avant</strong>, jamais après.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="kicker">Vocabulaire</span>
+      <h2>5 mots pour comprendre le RGPD</h2>
+    </div>
+    <div class="glossary-grid">
+      <div class="glossary-card"><div class="glossary-card__term">Donnée personnelle</div><div class="glossary-card__def">Toute information qui permet d'identifier une personne, directement (nom) ou indirectement (n° de commande, adresse IP).</div></div>
+      <div class="glossary-card"><div class="glossary-card__term">RGPD</div><div class="glossary-card__def">Le règlement européen qui encadre la collecte et l'usage des données personnelles depuis 2018.</div></div>
+      <div class="glossary-card"><div class="glossary-card__term">Anonymisation</div><div class="glossary-card__def">Remplacer les informations identifiantes par des exemples fictifs avant de les coller dans un outil externe.</div></div>
+      <div class="glossary-card"><div class="glossary-card__term">Outil non validé</div><div class="glossary-card__def">Un service dont l'entreprise n'a pas vérifié les conditions de traitement des données — c'est le cas par défaut.</div></div>
+      <div class="glossary-card"><div class="glossary-card__term">Violation de données</div><div class="glossary-card__def">Un incident où des données personnelles sont exposées ou consultées sans autorisation — à signaler immédiatement.</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="kicker">En clair</span>
+      <h2>Ce que tu peux faire — et ce que tu ne dois jamais faire</h2>
+    </div>
+    <div class="dodont-grid">
+      <div class="dodont-card dodont-card--good">
+        <div class="dodont-card__title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.6 2.6L16 9.3"/></svg>Tu peux</div>
+        <ul class="dodont-list">
+          <li>Travailler sur un cas anonymisé (noms et coordonnées remplacés par des exemples fictifs).</li>
+          <li>Demander à Claude de rédiger un modèle de réponse générique, sans donnée réelle.</li>
+          <li>Coller le texte d'un avis client déjà public (Google, Trustpilot...).</li>
+          <li>Utiliser Claude pour reformuler, traduire ou résumer un texte qui ne contient aucune donnée personnelle.</li>
+        </ul>
+      </div>
+      <div class="dodont-card dodont-card--bad">
+        <div class="dodont-card__title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>Tu ne dois jamais</div>
+        <ul class="dodont-list">
+          <li>Coller un email, un nom complet ou une adresse postale de client.</li>
+          <li>Coller un numéro de commande réel associé à un client identifiable.</li>
+          <li>Partager un moyen de paiement, même partiellement masqué.</li>
+          <li>Copier une conversation client entière sans l'avoir anonymisée d'abord.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="kicker">En pratique</span>
+      <h2>Anonymiser un cas client, étape par étape</h2>
+      <p class="section-head__lede">Le réflexe à prendre avant de coller quoi que ce soit dans Claude.</p>
+    </div>
+    <div class="prompt-block">
+      <div class="prompt-block__head prompt-block__head--bad"><span>Message original — à ne jamais coller tel quel</span></div>
+      <pre class="prompt-block__body">Bonjour, je suis Sophie Martin, cliente n°48213, mon email est sophie.martin83@gmail.com. Ma commande du 12/03 (n°CMD-77291) n'est toujours pas arrivée, livrée au 14 rue des Lilas, 69003 Lyon. Pouvez-vous me rappeler au 06 12 34 56 78 ?</pre>
+    </div>
+    <div class="prompt-block">
+      <div class="prompt-block__head prompt-block__head--good"><span>Version anonymisée — celle-ci peut aller dans Claude</span><button class="copy-btn">Copier</button></div>
+      <pre class="prompt-block__body">Écris une réponse empathique à cette cliente dont la commande a du retard, propose de vérifier le suivi et un geste commercial si le retard dépasse 5 jours :
+
+« Bonjour, je suis cliente, mon email est [email]. Ma commande du [date] (n° [commande]) n'est toujours pas arrivée, livrée à [ville]. Pouvez-vous me rappeler au [téléphone] ? »</pre>
+    </div>
+    <p class="section-head__lede"><strong>Astuce :</strong> une fois la réponse de Claude obtenue, tu la personnalises avec les vraies informations avant de l'envoyer — jamais l'inverse.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="kicker">En vidéo</span>
+      <h2>3 minutes pour comprendre le RGPD</h2>
+    </div>
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/vfG9MT9Hg5Y" title="A quoi sert le RGPD ?" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <div class="video-caption">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+      Vidéo externe (YouTube) — une explication générale du RGPD, utile pour comprendre le cadre dans lequel tu travailles au quotidien.
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="kicker">Le réflexe</span>
+      <h2>Un doute ? Un seul réflexe : demander avant</h2>
+    </div>
+    <div class="reflex-list">
+      <div class="reflex-item"><span class="reflex-item__num">1</span><div>Un doute sur une donnée ? Demande à l'IT ou à la direction <strong>avant</strong> de t'en servir dans un outil d'IA.</div></div>
+      <div class="reflex-item"><span class="reflex-item__num">2</span><div>Une erreur déjà commise (donnée collée par mégarde) ? Signale-le tout de suite — un signalement rapide vaut toujours mieux qu'un silence.</div></div>
+      <div class="reflex-item"><span class="reflex-item__num">3</span><div>Pas de réponse claire sur le moment ? Dans le doute, tu ne colles rien et tu attends la confirmation.</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="kicker">Auto-évaluation</span>
+      <h2>5 questions pour vérifier que ça a pris</h2>
+      <p class="section-head__lede">Clique sur une question pour voir la réponse.</p>
+    </div>
+    <div class="quiz-list">
+      <details class="quiz-item">
+        <summary>Vrai ou faux : un numéro de commande seul n'est jamais une donnée personnelle.</summary>
+        <div class="quiz-item__answer"><strong>Faux.</strong> Combiné à d'autres informations (nom, adresse, email), il permet d'identifier un client — c'est donc une donnée personnelle.</div>
+      </details>
+      <details class="quiz-item">
+        <summary>Que signifie « anonymiser » un cas client avant de le coller dans Claude ?</summary>
+        <div class="quiz-item__answer">Remplacer les informations identifiantes (nom, email, adresse, téléphone, n° de commande) par des exemples fictifs ou des mentions génériques comme « [email] ».</div>
+      </details>
+      <details class="quiz-item">
+        <summary>Peux-tu coller l'avis Google d'un client mécontent dans Claude pour préparer ta réponse ?</summary>
+        <div class="quiz-item__answer"><strong>Oui.</strong> Un avis public est déjà visible de tous, ce n'est pas une donnée confidentielle interne.</div>
+      </details>
+      <details class="quiz-item">
+        <summary>Que dois-tu faire si tu as un doute sur une donnée que tu t'apprêtes à utiliser ?</summary>
+        <div class="quiz-item__answer">Demander à l'IT ou à la direction <strong>avant</strong> de t'en servir — jamais après coup.</div>
+      </details>
+      <details class="quiz-item">
+        <summary>Que risque une entreprise qui traite mal les données personnelles de ses clients ?</summary>
+        <div class="quiz-item__answer">Des sanctions RGPD, une perte de confiance client, et une atteinte durable à sa réputation.</div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="stat-row">
+      <div class="stat-tile"><span class="stat-tile__num">1</span><span class="stat-tile__label">règle d'or à retenir : jamais de données clients non anonymisées</span></div>
+      <div class="stat-tile"><span class="stat-tile__num">5</span><span class="stat-tile__label">mots de vocabulaire RGPD à connaître</span></div>
+      <div class="stat-tile"><span class="stat-tile__num">1</span><span class="stat-tile__label">seul réflexe : demander avant, jamais après</span></div>
+    </div>
+    <div class="callout">
+      <svg class="callout__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6.5v5c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9v-5L12 3.5Z"/></svg>
+      <div>Tu sais maintenant ce que tu peux et ne peux pas faire. Prochaine étape : apprendre à bien formuler tes demandes pour obtenir de meilleures réponses — direction le module 3.</div>
+    </div>
+  </section>
+
+  <footer class="page-footer">
+    <span>Module 02 · Programme Claude pour Lilou</span>
+    <a href="index.html">&larr; Retour au sommaire du programme</a>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      var block = btn.closest('.prompt-block');
+      var pre = block ? block.querySelector('pre') : null;
+      if (!pre) return;
+      var text = pre.textContent;
+      var reset = function(ok){
+        btn.textContent = ok ? 'Copié !' : 'Copie manuelle';
+        if (ok) btn.classList.add('copy-btn--done');
+        setTimeout(function(){ btn.textContent = 'Copier'; btn.classList.remove('copy-btn--done'); }, 1700);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function(){ reset(true); }).catch(function(){ reset(false); });
+      } else { reset(false); }
+    });
+  });
+})();
+</script>
+
+</body></html>
