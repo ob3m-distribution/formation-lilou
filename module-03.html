@@ -1,0 +1,352 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Module 03 — La méthode</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --bg:#eaf4f6; --surface:#ffffff; --surface-2:#dcedf1;
+    --ink:#0f2733; --ink-soft:#4c6b76; --ink-faint:#7d9aa4; --line:#c6dfe4;
+    --heading:#0d3b66; --accent:#ff6f59; --accent-strong:#d94f3c; --accent-soft:#ffe3db;
+    --good:#1f9d7c; --alert:#c1442a; --alert-soft:#f8ddd3;
+    --code-bg:#072a45; --code-ink:#d8eef5;
+    --cat-blue:#2f7fd1; --cat-orange:#ff6f59; --cat-aqua:#14b8a6; --cat-yellow:#f2b134; --cat-violet:#6a4fd1;
+    --cat-blue-soft:#dcecfb; --cat-orange-soft:#ffe3db; --cat-aqua-soft:#d7f5f0; --cat-yellow-soft:#fcecd2; --cat-violet-soft:#e7e1fa;
+    --shadow: 0 1px 2px rgba(13,42,56,0.06), 0 10px 26px -14px rgba(13,42,56,0.24);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#071826; --surface:#0e2438; --surface-2:#123049;
+      --ink:#e6f4f7; --ink-soft:#9db9c4; --ink-faint:#6d8b97; --line:#1f4257;
+      --heading:#8fc7ee; --accent:#ff8a72; --accent-strong:#ffab98; --accent-soft:rgba(255,138,114,0.16);
+      --good:#5fd4b0; --alert:#e2795f; --alert-soft:rgba(226,121,95,0.16);
+      --code-bg:#04121f; --code-ink:#cdeaf4;
+      --cat-blue:#4f9eea; --cat-orange:#ff8a72; --cat-aqua:#2dd4c0; --cat-yellow:#f2c14e; --cat-violet:#9583e0;
+      --cat-blue-soft:rgba(79,158,234,0.14); --cat-orange-soft:rgba(255,138,114,0.16); --cat-aqua-soft:rgba(45,212,192,0.16); --cat-yellow-soft:rgba(242,193,78,0.16); --cat-violet-soft:rgba(149,131,224,0.16);
+      --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 14px 30px -16px rgba(0,0,0,0.65);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#071826; --surface:#0e2438; --surface-2:#123049;
+    --ink:#e6f4f7; --ink-soft:#9db9c4; --ink-faint:#6d8b97; --line:#1f4257;
+    --heading:#8fc7ee; --accent:#ff8a72; --accent-strong:#ffab98; --accent-soft:rgba(255,138,114,0.16);
+    --good:#5fd4b0; --alert:#e2795f; --alert-soft:rgba(226,121,95,0.16);
+    --code-bg:#04121f; --code-ink:#cdeaf4;
+    --cat-blue:#4f9eea; --cat-orange:#ff8a72; --cat-aqua:#2dd4c0; --cat-yellow:#f2c14e; --cat-violet:#9583e0;
+    --cat-blue-soft:rgba(79,158,234,0.14); --cat-orange-soft:rgba(255,138,114,0.16); --cat-aqua-soft:rgba(45,212,192,0.16); --cat-yellow-soft:rgba(242,193,78,0.16); --cat-violet-soft:rgba(149,131,224,0.16);
+    --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 14px 30px -16px rgba(0,0,0,0.65);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:"Public Sans","Segoe UI",system-ui,sans-serif; font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:"Source Serif 4","Georgia",serif; color:var(--heading); font-weight:600; text-wrap:balance; margin:0;}
+  p{margin:0;}
+  a{color:inherit;}
+  :focus-visible{outline:2px solid var(--cat-blue); outline-offset:2px; border-radius:4px;}
+  strong{color:var(--heading); font-weight:600;}
+  em{color:var(--ink-soft);}
+  .kicker{font-family:"IBM Plex Mono",monospace; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent-strong); font-weight:500;}
+
+  .top-nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter:blur(10px) saturate(1.1); border-bottom:1px solid var(--line); padding:12px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;}
+  .back-link{display:inline-flex; align-items:center; gap:6px; font-family:"IBM Plex Mono",monospace; font-size:0.74rem; text-decoration:none; color:var(--ink-soft); padding:6px 12px; border-radius:99px; border:1px solid var(--line); background:var(--surface);}
+  .back-link:hover{border-color:var(--accent); color:var(--accent-strong);}
+  .top-nav__tag{font-family:"IBM Plex Mono",monospace; font-size:0.72rem; color:var(--ink-faint);}
+  .wave-strip{width:100%; overflow:hidden; line-height:0;}
+
+  .stage{max-width:880px; margin:0 auto; padding:36px 24px 90px; display:flex; flex-direction:column; gap:56px;}
+  @media (max-width:640px){ .stage{padding:24px 16px 72px; gap:44px;} }
+
+  .hero{display:flex; flex-direction:column; gap:14px;}
+  .hero h1{font-size:clamp(1.9rem, 5vw, 2.6rem); line-height:1.14; max-width:680px;}
+  .hero__lede{color:var(--ink-soft); font-size:1.04rem; max-width:620px;}
+
+  .section{display:flex; flex-direction:column; gap:16px;}
+  .section-head{display:flex; flex-direction:column; gap:6px; max-width:640px;}
+  .section-head h2{font-size:1.35rem;}
+  .section-head__lede{color:var(--ink-soft); font-size:0.94rem;}
+
+  /* how it works (reused for the 3-block formula) */
+  .how-row{display:grid; grid-template-columns:1fr auto 1fr auto 1fr; align-items:center; gap:10px;}
+  @media (max-width:680px){ .how-row{grid-template-columns:1fr; } .how-row .how-arrow{display:none;} }
+  .how-step{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 16px; display:flex; flex-direction:column; gap:8px; box-shadow:var(--shadow); text-align:center; align-items:center;}
+  .how-step__num{font-family:"IBM Plex Mono",monospace; font-size:0.7rem; color:var(--accent-strong); letter-spacing:.06em;}
+  .how-step__icon{width:34px; height:34px; color:var(--accent); margin:2px 0;}
+  .how-step__title{font-size:0.98rem; font-weight:600; color:var(--heading);}
+  .how-step__text{font-size:0.82rem; color:var(--ink-soft);}
+  .how-arrow{width:22px; height:22px; color:var(--ink-faint); flex:none;}
+
+  /* formula recap bar */
+  .formula-bar{display:flex; flex-wrap:wrap; align-items:center; gap:8px; background:var(--code-bg); color:var(--code-ink); border-radius:12px; padding:14px 18px; font-family:"IBM Plex Mono",monospace; font-size:0.86rem;}
+  .formula-bar__plus{color:var(--accent); font-weight:700;}
+  .formula-bar__tag{background:color-mix(in srgb, var(--code-ink) 14%, transparent); padding:4px 10px; border-radius:6px;}
+
+  /* before / after */
+  .ba-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media (max-width:680px){ .ba-grid{grid-template-columns:1fr;} }
+  .ba-card{border-radius:14px; border:1px solid var(--line); box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column;}
+  .ba-card__head{display:flex; align-items:center; gap:8px; padding:10px 14px; font-family:"IBM Plex Mono",monospace; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em;}
+  .ba-card--bad .ba-card__head{background:var(--alert-soft); color:var(--alert);}
+  .ba-card--good .ba-card__head{background:color-mix(in srgb, var(--good) 16%, var(--surface)); color:var(--good);}
+  .ba-card__prompt{padding:14px; font-size:0.87rem; line-height:1.55; background:var(--surface);}
+  .ba-card--bad .ba-card__prompt{color:var(--ink-soft); font-style:italic;}
+  .ba-card__result{padding:12px 14px; font-size:0.82rem; color:var(--ink-faint); border-top:1px dashed var(--line); background:var(--surface-2);}
+
+  /* exercises */
+  .exercise{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px 22px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:12px;}
+  .exercise__num{font-family:"IBM Plex Mono",monospace; font-size:0.72rem; color:var(--accent-strong); letter-spacing:0.05em; text-transform:uppercase;}
+  .exercise h3{font-size:1.08rem;}
+  .exercise__scenario{font-size:0.9rem; color:var(--ink-soft);}
+  .exercise__correction{border:1px dashed var(--line); border-radius:10px; padding:0 15px; background:var(--surface-2);}
+  .exercise__correction summary{list-style:none; cursor:pointer; padding:12px 0; font-family:"IBM Plex Mono",monospace; font-size:0.76rem; color:var(--ink-soft); display:flex; align-items:center; gap:8px; text-transform:uppercase; letter-spacing:0.04em;}
+  .exercise__correction summary::-webkit-details-marker{display:none;}
+  .exercise__correction summary::before{content:"+"; color:var(--accent); font-weight:700; width:1em;}
+  .exercise__correction[open] summary::before{content:"\2013";}
+  .exercise__correction-body{padding:0 0 15px; font-size:0.88rem; color:var(--ink-soft); display:flex; flex-direction:column; gap:10px;}
+  .exercise__correction-prompt{background:var(--code-bg); color:var(--code-ink); border-radius:8px; padding:12px 14px; font-family:"IBM Plex Mono",monospace; font-size:0.82rem; line-height:1.5; white-space:pre-wrap;}
+
+  /* mistakes list */
+  .mistake-list{display:flex; flex-direction:column; gap:10px;}
+  .mistake{display:flex; gap:12px; padding:14px 16px; border-radius:11px; background:color-mix(in srgb, var(--alert) 6%, var(--surface)); border:1px solid color-mix(in srgb, var(--alert) 30%, var(--line)); box-shadow:var(--shadow);}
+  .mistake__icon{flex:none; width:24px; height:24px; color:var(--alert);}
+  .mistake__title{font-weight:600; color:var(--heading); font-size:0.92rem;}
+  .mistake__text{font-size:0.86rem; color:var(--ink-soft);}
+
+  .stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:10px;}
+  @media (max-width:560px){ .stat-row{grid-template-columns:1fr;} }
+  .stat-tile{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:4px; box-shadow:var(--shadow);}
+  .stat-tile__num{font-family:"Source Serif 4",serif; font-size:1.7rem; color:var(--heading); font-weight:700; font-variant-numeric:tabular-nums;}
+  .stat-tile__label{font-size:0.82rem; color:var(--ink-soft);}
+
+  .callout{display:flex; gap:12px; padding:15px 17px; border-radius:11px; background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow); font-size:0.92rem; color:var(--ink-soft);}
+  .callout__icon{flex:none; width:26px; height:26px; color:var(--accent);}
+
+  .page-footer{border-top:1px solid var(--line); padding-top:18px; color:var(--ink-faint); font-size:0.84rem; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+  .page-footer a{color:var(--accent-strong); text-decoration:none; font-family:"IBM Plex Mono",monospace; font-size:0.78rem;}
+
+  /* video */
+  .video-wrap{position:relative; width:100%; aspect-ratio:16/9; border-radius:14px; overflow:hidden; box-shadow:var(--shadow); border:1px solid var(--line); background:var(--code-bg);}
+  .video-wrap iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
+  .video-caption{font-size:0.8rem; color:var(--ink-faint); display:flex; align-items:center; gap:6px;}
+  .video-caption svg{width:14px; height:14px; flex:none;}
+</style>
+
+<header class="top-nav">
+  <a class="back-link" href="index.html">&larr; Retour au programme</a>
+  <div style="display:flex; align-items:center; gap:9px;">
+    <span class="top-nav__tag">Module 03 · ≈20 min</span>
+    <svg class="mascot" viewBox="0 0 48 48" width="26" height="26" aria-hidden="true">
+      <ellipse cx="24" cy="27" rx="15" ry="14" fill="var(--cat-blue)"/>
+      <ellipse cx="24" cy="31" rx="9" ry="7" fill="var(--cat-aqua)"/>
+      <ellipse cx="13" cy="14" rx="5" ry="7" fill="var(--cat-blue)" transform="rotate(-25 13 14)"/>
+      <ellipse cx="35" cy="14" rx="5" ry="7" fill="var(--cat-blue)" transform="rotate(25 35 14)"/>
+      <circle cx="18" cy="24" r="4.2" fill="#fff"/>
+      <circle cx="30" cy="24" r="4.2" fill="#fff"/>
+      <circle cx="18.8" cy="24.8" r="2" fill="var(--ink)"/>
+      <circle cx="30.8" cy="24.8" r="2" fill="var(--ink)"/>
+      <path d="M24 8 L24 3" stroke="var(--cat-blue)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="24" cy="3" r="2" fill="var(--accent)"/>
+    </svg>
+  </div>
+</header>
+
+<div class="wave-strip" aria-hidden="true">
+  <svg viewBox="0 0 400 16" preserveAspectRatio="none" width="100%" height="16">
+    <path d="M0 8 Q 25 0 50 8 T 100 8 T 150 8 T 200 8 T 250 8 T 300 8 T 350 8 T 400 8" fill="none" stroke="var(--cat-aqua)" stroke-width="3"/>
+    <path d="M0 12 Q 25 4 50 12 T 100 12 T 150 12 T 200 12 T 250 12 T 300 12 T 350 12 T 400 12" fill="none" stroke="var(--accent)" stroke-width="2" opacity="0.6"/>
+  </svg>
+</div>
+
+<main class="stage">
+
+  <section class="hero">
+    <span class="kicker"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" style="vertical-align:-2px; margin-right:4px;"><g fill="var(--accent)"><ellipse cx="12" cy="5.5" rx="3" ry="6"/><ellipse cx="12" cy="5.5" rx="3" ry="6" transform="rotate(72 12 12)"/><ellipse cx="12" cy="5.5" rx="3" ry="6" transform="rotate(144 12 12)"/><ellipse cx="12" cy="5.5" rx="3" ry="6" transform="rotate(216 12 12)"/><ellipse cx="12" cy="5.5" rx="3" ry="6" transform="rotate(288 12 12)"/></g><circle cx="12" cy="12" r="3" fill="var(--cat-yellow)"/></svg>Module 03 — La méthode</span>
+    <h1>La différence entre une réponse vague et une réponse parfaite ? Souvent, trois phrases bien placées.</h1>
+    <p class="hero__lede">Claude ne lit pas dans tes pensées : il répond à ce que tu lui écris, pas à ce que tu as en tête. Une formule simple en 3 blocs change tout — et se travaille en vrai sur tes propres exemples.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="kicker">La formule</span>
+      <h2>Contexte + Tâche + Format</h2>
+      <p class="section-head__lede">Les trois ingrédients d'une demande qui donne une bonne réponse dès le premier essai.</p>
+    </div>
+    <div class="how-row">
+      <div class="how-step">
+        <span class="how-step__num">BLOC 1</span>
+        <svg class="how-step__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h9l5 5v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M14 4v5h5M9 13h6M9 17h4"/></svg>
+        <div class="how-step__title">Contexte</div>
+        <div class="how-step__text">Qui, quoi, pour qui. La situation précise — pas « un client », mais « un client fidèle, 3 commandes, premier retard ».</div>
+      </div>
+      <svg class="how-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <div class="how-step">
+        <span class="how-step__num">BLOC 2</span>
+        <svg class="how-step__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L15.5 5.5l3 3L8 19l-4 1z"/><path d="M13 8l3 3"/></svg>
+        <div class="how-step__title">Tâche</div>
+        <div class="how-step__text">Le verbe d'action précis : rédige, résume, traduis, compare — pas « aide-moi avec ça ».</div>
+      </div>
+      <svg class="how-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <div class="how-step">
+        <span class="how-step__num">BLOC 3</span>
+        <svg class="how-step__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18M3 15h18M6 19h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2Z"/></svg>
+        <div class="how-step__title">Format</div>
+        <div class="how-step__text">Longueur, ton, structure attendue : « 80 mots, ton chaleureux, 3 puces » plutôt que rien du tout.</div>
+      </div>
+    </div>
+    <div class="formula-bar">
+      <span class="formula-bar__tag">Contexte précis</span><span class="formula-bar__plus">+</span><span class="formula-bar__tag">Tâche claire</span><span class="formula-bar__plus">+</span><span class="formula-bar__tag">Format attendu</span><span class="formula-bar__plus">=</span><span class="formula-bar__tag">Bonne réponse du premier coup</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="kicker">Avant / après</span>
+      <h2>Le même besoin, deux résultats très différents</h2>
+      <p class="section-head__lede">Sur un cas de ton quotidien : répondre à un client qui a reçu le mauvais article.</p>
+    </div>
+    <div class="ba-grid">
+      <div class="ba-card ba-card--bad">
+        <div class="ba-card__head">✕ Demande vague</div>
+        <div class="ba-card__prompt">« Écris une réponse pour un client, il a reçu le mauvais produit. »</div>
+        <div class="ba-card__result">Résultat : un mail générique, trop long, ton froid, aucune proposition de solution concrète — à réécrire presque en entier.</div>
+      </div>
+      <div class="ba-card ba-card--good">
+        <div class="ba-card__head">✓ Avec la formule</div>
+        <div class="ba-card__prompt">« Un client fidèle (3e commande) a reçu une bougie parfumée vanille au lieu du modèle lavande commandé. Rédige un email d'excuse chaleureux mais concis (60 mots max), qui propose l'envoi gratuit du bon article sous 48h sans retour nécessaire. »</div>
+        <div class="ba-card__result">Résultat : un mail prêt à envoyer en une lecture, ton juste, solution claire — aucune retouche nécessaire.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="kicker">Itérer</span>
+      <h2>La première réponse n'est jamais figée</h2>
+      <p class="section-head__lede">Préciser, raccourcir, changer de ton : trois relances simples qui suffisent presque toujours.</p>
+    </div>
+    <div class="ba-grid">
+      <div class="ba-card ba-card--good">
+        <div class="ba-card__head">Préciser</div>
+        <div class="ba-card__prompt">« Trop générique — ajoute le nom de l'article (lampe de bureau Oslo) et précise que c'est en rupture de stock. »</div>
+      </div>
+      <div class="ba-card ba-card--good">
+        <div class="ba-card__head">Raccourcir</div>
+        <div class="ba-card__prompt">« Trop long pour un message Instagram — réduis à 2 phrases maximum, garde l'emoji. »</div>
+      </div>
+      <div class="ba-card ba-card--good">
+        <div class="ba-card__head">Changer de ton</div>
+        <div class="ba-card__prompt">« Un peu trop formel pour ce client régulier — rends le ton plus chaleureux, comme à une habituée. »</div>
+      </div>
+      <div class="ba-card ba-card--good">
+        <div class="ba-card__head">Changer d'angle</div>
+        <div class="ba-card__prompt">« Reformule en mettant d'abord la solution, puis l'excuse — pas l'inverse. »</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="kicker">À éviter</span>
+      <h2>Ce qui produit une réponse à côté de la plaque</h2>
+    </div>
+    <div class="mistake-list">
+      <div class="mistake">
+        <svg class="mistake__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+        <div><div class="mistake__title">Demander sans donner le contexte métier</div><div class="mistake__text">« Écris un message de relance » sans dire panier, produit, prix ni délai — Claude invente à ta place, et ça se voit.</div></div>
+      </div>
+      <div class="mistake">
+        <svg class="mistake__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+        <div><div class="mistake__title">Ne pas préciser la longueur attendue</div><div class="mistake__text">Résultat : un pavé de 300 mots quand tu avais besoin de 2 lignes pour une story Instagram.</div></div>
+      </div>
+      <div class="mistake">
+        <svg class="mistake__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+        <div><div class="mistake__title">Tout vouloir en une seule demande</div><div class="mistake__text">« Fais-moi 10 posts, une fiche produit et une réponse client » : mieux vaut une demande à la fois, plus simple à corriger.</div></div>
+      </div>
+      <div class="mistake">
+        <svg class="mistake__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+        <div><div class="mistake__title">Abandonner après une mauvaise première réponse</div><div class="mistake__text">La bonne réponse arrive souvent après une ou deux relances — pas en recommençant une conversation de zéro.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="kicker">En vidéo</span>
+      <h2>4 étapes pour écrire un prompt qui marche</h2>
+    </div>
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/TDoPBNl72SU" title="Comment écrire un prompt parfait en 4 étapes (Claude, ChatGPT, Gemini)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <div class="video-caption">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+      Vidéo externe (YouTube) — la même formule contexte + tâche + format, présentée pas à pas.
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="kicker">Passe à l'action</span>
+      <h2>3 exercices guidés</h2>
+      <p class="section-head__lede">Écris ta propre version dans Claude, puis déplie la correction commentée pour comparer.</p>
+    </div>
+
+    <div class="exercise">
+      <span class="exercise__num">Exercice 1 · Réécrire une demande vague</span>
+      <h3>Relancer un client sur un avis non laissé</h3>
+      <p class="exercise__scenario">Une cliente a reçu sa commande (un sac à main, 45€) il y a 10 jours et n'a pas laissé d'avis. Écris une demande à Claude en appliquant la formule contexte + tâche + format pour obtenir un message de relance.</p>
+      <details class="exercise__correction">
+        <summary>Voir la correction commentée</summary>
+        <div class="exercise__correction-body">
+          <div class="exercise__correction-prompt">Une cliente a reçu il y a 10 jours un sac à main à 45€, premier achat chez nous. Rédige un email court (50 mots max) pour lui demander un avis, ton reconnaissant et décontracté, avec une légère incitation (code -5% sur le prochain achat en échange).</div>
+          <p><strong>Pourquoi ça marche :</strong> le contexte (premier achat, produit, délai) évite une réponse générique ; la longueur et le ton cadrent le résultat ; l'incitation donne un objectif clair à Claude.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <span class="exercise__num">Exercice 2 · Itérer sur un résultat</span>
+      <h3>Corriger un ton trop formel</h3>
+      <p class="exercise__scenario">Claude te propose une réponse à un avis 3 étoiles, mais le ton sonne trop corporate pour ta marque, plutôt jeune et décontractée. Écris la relance qui corrige uniquement ce point, sans tout réécrire.</p>
+      <details class="exercise__correction">
+        <summary>Voir la correction commentée</summary>
+        <div class="exercise__correction-prompt">Le ton est trop formel pour notre marque — rends-le plus décontracté et chaleureux, comme si tu parlais à une copine, sans changer le contenu de la réponse.</div>
+        <div class="exercise__correction-body">
+          <p><strong>Pourquoi ça marche :</strong> une relance ciblée sur un seul aspect (le ton) est plus rapide et plus fiable qu'une nouvelle demande complète — Claude garde ce qui fonctionnait déjà.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <span class="exercise__num">Exercice 3 · Repérer l'erreur</span>
+      <h3>Pourquoi cette demande a produit un résultat inexploitable</h3>
+      <p class="exercise__scenario">Demande envoyée à Claude : « Fais-moi un truc sympa pour les réseaux sociaux. » Identifie ce qui manque avant de la réécrire toi-même avec la formule.</p>
+      <details class="exercise__correction">
+        <summary>Voir la correction commentée</summary>
+        <div class="exercise__correction-body">
+          <p><strong>Ce qui manque :</strong> aucun contexte (quel produit, quelle actualité), aucune tâche précise (post ? story ? légende ?), aucun format (réseau visé, longueur, ton).</p>
+          <div class="exercise__correction-prompt">Propose 2 légendes Instagram pour annoncer notre vente flash de ce week-end (-20% sur tout le site), ton enjoué et urgent, avec emoji et un hashtag de marque, 2 phrases max chacune.</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="stat-row">
+      <div class="stat-tile"><span class="stat-tile__num">3</span><span class="stat-tile__label">blocs à retenir : contexte, tâche, format</span></div>
+      <div class="stat-tile"><span class="stat-tile__num">4</span><span class="stat-tile__label">leviers d'itération : préciser, raccourcir, le ton, l'angle</span></div>
+      <div class="stat-tile"><span class="stat-tile__num">1</span><span class="stat-tile__label">réflexe : une demande à la fois, pas tout en même temps</span></div>
+    </div>
+    <div class="callout">
+      <svg class="callout__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6.5v5c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9v-5L12 3.5Z"/></svg>
+      <div>Tu as la méthode. Prochaine étape : l'appliquer sur tes vraies tâches du quotidien — relation client, fiches produits, vente, réseaux sociaux. C'est tout l'objet du module 4.</div>
+    </div>
+  </section>
+
+  <footer class="page-footer">
+    <span>Module 03 · Programme Claude pour Lilou</span>
+    <a href="index.html">&larr; Retour au sommaire du programme</a>
+  </footer>
+
+</main>
+
+</body></html>
